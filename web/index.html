@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f3f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Home screen apps on iOS: white status bar text only works on the dark theme.
+  if (!matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = 'default';
+  }
+</script>
+<meta name="referrer" content="no-referrer">
+<title></title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" class="app"><div class="center-note">Loading...</div></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script>
+  // mock.js fakes the server for UI work; it only loads when the URL has #mock.
+  (function () {
+    var files = /^#(.*&)?mock(&|$)/.test(location.hash) ? ['mock.js', 'app.js'] : ['app.js'];
+    files.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false; // keep the order: mock first
+      document.body.appendChild(s);
+    });
+  })();
+</script>
+</body>
+</html>

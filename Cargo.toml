@@ -1,0 +1,68 @@
+[package]
+name = "roomhop"
+version = "1.0.0"
+edition = "2024"
+description = "Switch between display setups (desk, TV, ...) from the tray, a hotkey or your phone."
+license = "MIT"
+default-run = "roomhop"
+
+[[bin]]
+name = "roomhop"
+path = "src/main.rs"
+
+# Console companion for Windows terminals, shipped as roomhop.com. See src/cli.rs.
+[[bin]]
+name = "roomhop-cli"
+path = "src/cli.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+directories = "6.0.0"
+getrandom = "0.3.4"
+global-hotkey = "0.10.0"
+png = "0.18.1"
+qrcode = { version = "0.15.0", default-features = false, features = ["std"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+toml = "1.2.3"
+
+[target."cfg(windows)".dependencies]
+tray-icon = "0.27.0"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Devices_Display",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Audio device list and default switching (src/audio/windows.rs).
+windows = { version = "0.62.2", features = [
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind"
